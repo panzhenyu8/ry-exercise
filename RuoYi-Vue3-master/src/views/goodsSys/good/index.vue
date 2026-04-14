@@ -83,7 +83,7 @@
           <image-preview :src="scope.row.imageUrl" :width="50" :height="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="类型ID" align="center" prop="typeId" />
+      <el-table-column label="类型" align="center" prop="typeName" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['goodsSys:good:edit']">修改</el-button>

@@ -1,6 +1,8 @@
 package com.ruoyi.goodsSys.controller;
 
 import java.util.List;
+
+import com.ruoyi.goodsSys.domain.vo.GoodVo;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +25,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
  * 商品信息Controller
- * 
+ *
  * @author panzhenyu
  * @date 2026-04-12
  */
@@ -41,9 +43,14 @@ public class GoodController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(Good good)
     {
+//        startPage();
+//        List<Good> list = goodService.selectGoodList(good);
+//        return getDataTable(list);
+
         startPage();
-        List<Good> list = goodService.selectGoodList(good);
+        List<GoodVo> list = goodService.selectGoodTypeList(good);
         return getDataTable(list);
+
     }
 
     /**
